@@ -283,6 +283,14 @@ export const nostrPlugin: ChannelPlugin<ResolvedNostrAccount> = {
         `[${account.accountId}] Nostr provider started, connected to ${account.relays.length} relay(s)`,
       );
 
+      // Update status to running
+      ctx.setStatus({
+        accountId: account.accountId,
+        publicKey: account.publicKey,
+        running: true,
+        lastStartAt: Date.now(),
+      });
+
       // Return cleanup function
       return {
         stop: () => {
